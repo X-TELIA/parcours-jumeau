@@ -768,7 +768,14 @@ j&#x27;ai bien mon compte Claude, mon compte GitHub et l&#x27;accès au gabarit.
     });
     set('v-'+dim,val);
   }
-  appliquer('mon-poste', get('v-mon-poste') || 'windows');
+  
+  function poste(vals){
+    var p='';
+    try{p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||''}catch(e){}
+    var v=/mac/i.test(p)?'mac':(/win/i.test(p)?'windows':'');
+    return vals.indexOf(v)>=0?v:'';
+  }
+  appliquer('mon-poste', get('v-mon-poste') || poste(["windows", "mac"]) || 'windows');
 
   
   function accorder(f){

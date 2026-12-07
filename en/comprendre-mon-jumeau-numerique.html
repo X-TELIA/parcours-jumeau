@@ -781,6 +781,13 @@ online.</pre></details></div></div></div></section>
     set('v-'+dim,val);
   }
   
+  function poste(vals){
+    var p='';
+    try{p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||''}catch(e){}
+    var v=/mac/i.test(p)?'mac':(/win/i.test(p)?'windows':'');
+    return vals.indexOf(v)>=0?v:'';
+  }
+  
 
   
   function accorder(f){
